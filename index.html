@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAGA - Page d'accueil (Réplique)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* --- Styles Généraux --- */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0; /* Fond gris clair autour du contenu principal */
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white; /* Fond blanc du contenu central */
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* --- Header / Top Bar --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1a73e8; /* Bleu vif pour le logo 'ZAGA' */
+            letter-spacing: -1px;
+        }
+        .logo span {
+            color: #333;
+        }
+
+        .search-area {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            padding: 5px 15px;
+            background-color: #fff;
+            width: 400px;
+        }
+        .search-area input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+        }
+        .search-area i {
+            color: #888;
+            cursor: pointer;
+        }
+
+        .user-icons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 14px;
+        }
+        .user-icons div {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            color: #555;
+        }
+        .user-icons i {
+            margin-right: 5px;
+            font-size: 20px;
+        }
+        /* Ajustement des couleurs pour correspondre à l'image */
+        .icon-cart i { color: #888; }
+        .icon-user i { color: #888; }
+        .icon-connect { 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            line-height: 1.2;
+        }
+        .icon-connect i {
+            margin: 0;
+        }
+        .icon-connect span {
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        /* --- Menu Principal (Bande Bleue Foncée) --- */
+        .main-nav {
+            background-color: #1f4788; /* Bleu foncé */
+            display: flex;
+        }
+        .main-nav a {
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* L'élément 'ACCUEIL' est légèrement plus clair dans l'image */
+        .main-nav a:first-child {
+            background-color: #3264b3; /* Bleu légèrement plus clair pour la page active */
+        }
+        
+        /* --- Sous-Menu / Onglets (Bande Bleu-Vert) --- */
+        .sub-nav-wrapper {
+            background-color: #fff;
+            padding-bottom: 5px; /* Pour gérer l'ombre si on la mettait */
+        }
+        .sub-nav {
+            background-color: #1fb096; /* Bleu-vert/Cyan */
+            display: flex;
+            justify-content: flex-start;
+            padding: 0 20px;
+            gap: 5px;
+        }
+
+        .sub-nav a {
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 0 0 5px 5px;
+            transition: background-color 0.2s;
+        }
+        /* L'élément 'Catégorie 2' est le plus foncé (actif) dans l'image */
+        .sub-nav a:nth-child(2) {
+            background-color: #178370; /* Version plus foncée pour l'onglet actif */
+        }
+        /* Le premier onglet 'Catégorie 1' est la couleur par défaut du sub-nav */
+        .sub-nav a:first-child {
+             background-color: #1fb096; 
+        }
+
+        /* --- Section Contenu (BIENVENUE) --- */
+        .content-section {
+            display: flex;
+            padding: 20px;
+        }
+        .text-box {
+            width: 50%;
+            padding: 15px;
+            border-right: 1px solid #eee;
+        }
+        .text-box h2 {
+            font-size: 24px;
+            color: #333;
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 10px;
+            margin-bottom: 200px; /* Espace vertical pour imiter le contenu vide */
+        }
+
+        .image-box {
+            width: 50%;
+            padding-left: 20px;
+        }
+        .image-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+            /* Recrée l'effet de la photo de groupe */
+            object-fit: cover;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+
+        /* --- Section Vague / Footer (La partie la plus distinctive) --- */
+        .wave-section {
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+            background-color: #1f4788; /* Couleur du fond sous la vague */
+        }
+        .wave-section:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Remplacement de l'image de la vague par une forme SVG ou une image générique */
+            background-image: url('https://i.imgur.com/K1T7QxS.png'); /* Image d'une vague abstraite similaire */
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">ZAGA<span>A</span></div>
+            <div class="search-area">
+                <input type="text" placeholder="Rechercher chez...">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <div class="user-icons">
+                <div class="icon-connect">
+                     <i class="fa-regular fa-user"></i>
+                    <span>SE CONNECTER</span>
+                </div>
+                <div class="icon-cart">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>SOUHAIT</span>
+                </div>
+                <div class="icon-cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span>PANIER</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-nav">
+            <a href="#">ACCUEIL</a>
+            <a href="#">À PROPOS</a>
+            <a href="#">SERVICES</a>
+            <a href="#">CONTACT</a>
+        </div>
+
+        <div class="sub-nav-wrapper">
+            <div class="sub-nav">
+                <a href="#">Catégorie 1</a>
+                <a href="#">Catégorie 2</a>
+                <a href="#">Catégorie 3</a>
+                <a href="#">Catégorie 4</a>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <div class="text-box">
+                <h2>BIENVENUE</h2>
+                </div>
+            <div class="image-box">
+                <img src="https://i.imgur.com/v8tT9Tz.jpeg" alt="Groupe de professionnels d'affaires souriants">
+            </div>
+        </div>
+
+        <div class="wave-section">
+            </div>
+
+    </div>
+    
+</body>
+</html>
